@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:m3_color_utilities/utils/math_utils.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
 import 'package:test/test.dart';
 
 // Original implementation for MathUtils.rotationDirection.

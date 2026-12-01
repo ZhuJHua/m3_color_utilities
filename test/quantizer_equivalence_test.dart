@@ -19,14 +19,9 @@ library;
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:m3_color_utilities/quantize/quantizer.dart';
-import 'package:m3_color_utilities/quantize/quantizer_celebi.dart';
-import 'package:m3_color_utilities/quantize/quantizer_map.dart';
-import 'package:m3_color_utilities/quantize/quantizer_wsmeans.dart';
-import 'package:m3_color_utilities/quantize/quantizer_wu.dart';
-import 'package:m3_color_utilities/quantize/src/lab_lut.dart';
-import 'package:m3_color_utilities/quantize/src/pixel_counts.dart';
-import 'package:m3_color_utilities/utils/color_utils.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
+import 'package:m3_color_utilities/src/quantize/lab_lut.dart';
+import 'package:m3_color_utilities/src/quantize/pixel_counts.dart';
 import 'package:test/test.dart';
 
 import 'utils/reference_quantizers.dart';

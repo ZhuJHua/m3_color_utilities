@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:m3_color_utilities/utils/color_utils.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
 import 'package:test/test.dart';
 
 List<double> _range(double start, double stop, int caseCount) {

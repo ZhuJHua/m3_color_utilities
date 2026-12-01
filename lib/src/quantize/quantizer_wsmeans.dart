@@ -15,14 +15,14 @@
 import 'dart:math' as math show min, sqrt;
 import 'dart:typed_data';
 
-import '../src/stable_sort.dart';
 import '../utils/color_utils.dart';
+import '../utils/stable_sort.dart';
+import 'java_random.dart';
+import 'lab_lut.dart';
+import 'pixel_counts.dart';
+import 'point_provider.dart';
+import 'point_provider_lab.dart';
 import 'quantizer.dart';
-import 'src/java_random.dart';
-import 'src/lab_lut.dart';
-import 'src/pixel_counts.dart';
-import 'src/point_provider.dart';
-import 'src/point_provider_lab.dart';
 
 class DistanceAndIndex implements Comparable<DistanceAndIndex> {
   double distance;

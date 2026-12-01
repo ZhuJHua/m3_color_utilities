@@ -21,12 +21,8 @@ library;
 
 import 'dart:math' as math show min, sqrt;
 
-import 'package:m3_color_utilities/quantize/quantizer.dart';
-import 'package:m3_color_utilities/quantize/quantizer_map.dart';
-import 'package:m3_color_utilities/quantize/src/java_random.dart';
-import 'package:m3_color_utilities/quantize/src/point_provider.dart';
-import 'package:m3_color_utilities/quantize/src/point_provider_lab.dart';
-import 'package:m3_color_utilities/utils/color_utils.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
+import 'package:m3_color_utilities/src/quantize/java_random.dart';
 
 /// QuantizerCelebi, with the frozen quantizers.
 class ReferenceQuantizerCelebi {

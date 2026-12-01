@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import '../../contrast/contrast.dart';
-import '../dynamic_color.dart';
+import '../contrast/contrast.dart';
+import 'dynamic_color.dart';
 
 double resolveDualBackground(
     double tone, double background, double secondBackground, double ratio) {

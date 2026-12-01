@@ -16,10 +16,10 @@
 
 import 'dart:math';
 
-import '../../utils/color_utils.dart';
-import '../../utils/math_utils.dart';
-import '../cam16.dart';
-import '../viewing_conditions.dart';
+import '../utils/color_utils.dart';
+import '../utils/math_utils.dart';
+import 'cam16.dart';
+import 'viewing_conditions.dart';
 
 /// A class that solves the HCT equation.
 abstract final class HctSolver {

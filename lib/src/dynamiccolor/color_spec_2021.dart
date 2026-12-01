@@ -8,9 +8,9 @@ import '../temperature/temperature_cache.dart';
 import '../utils/math_utils.dart';
 import 'color_spec.dart';
 import 'contrast_curve.dart';
+import 'dual_background.dart';
 import 'dynamic_color.dart';
 import 'dynamic_scheme.dart';
-import 'src/dual_background.dart';
 import 'tone_delta_pair.dart';
 import 'variant.dart';
 

@@ -81,4 +81,4 @@ void main() {
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/ZhuJHua/m3_color_utilities/blob/main/LICENSE).

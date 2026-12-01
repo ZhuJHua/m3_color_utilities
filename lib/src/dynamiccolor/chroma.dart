@@ -1,7 +1,7 @@
-import '../../hct/hct.dart';
-import '../../palettes/tonal_palette.dart';
-import '../../utils/math_utils.dart';
-import '../contrast_curve.dart';
+import '../hct/hct.dart';
+import '../palettes/tonal_palette.dart';
+import '../utils/math_utils.dart';
+import 'contrast_curve.dart';
 
 double _findBestToneForChroma(
     double hue, double chroma, double tone, bool byDecreasingTone) {

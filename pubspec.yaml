@@ -4,7 +4,14 @@ description: >-
   2021, 2025 (Expressive & Watch), and 2026 (CMF & multi-source themes),
   including HCT color space, contrast, blending, quantization, and scoring.
 version: 0.1.0
-repository: https://github.com/material-foundation/material-color-utilities
+repository: https://github.com/ZhuJHua/m3_color_utilities
+issue_tracker: https://github.com/ZhuJHua/m3_color_utilities/issues
+topics:
+  - material-design
+  - material3
+  - color
+  - hct
+  - theming
 
 environment:
   sdk: ^3.5.0

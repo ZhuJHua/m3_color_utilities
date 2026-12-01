@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:m3_color_utilities/quantize/src/java_random.dart';
+import 'package:m3_color_utilities/src/quantize/java_random.dart';
 import 'package:test/test.dart';
 
 void main() {

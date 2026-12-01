@@ -15,7 +15,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import '../../utils/color_utils.dart';
+import '../utils/color_utils.dart';
 
 /// [ColorUtils.linearized] for each 8-bit channel value.
 final Float64List _linearized = () {

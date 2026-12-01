@@ -4,13 +4,13 @@ import '../contrast/contrast.dart';
 import '../hct/hct.dart';
 import '../palettes/tonal_palette.dart';
 import '../utils/math_utils.dart';
+import 'chroma.dart';
 import 'color_spec.dart';
 import 'color_spec_2021.dart';
 import 'contrast_curve.dart';
+import 'dual_background.dart';
 import 'dynamic_color.dart';
 import 'dynamic_scheme.dart';
-import 'src/chroma.dart';
-import 'src/dual_background.dart';
 import 'tone_delta_pair.dart';
 import 'variant.dart';
 

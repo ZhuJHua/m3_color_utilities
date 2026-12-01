@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import '../hct/hct.dart';
-import '../src/stable_sort.dart';
 import '../utils/math_utils.dart';
+import '../utils/stable_sort.dart';
 
 class _ScoredHCT implements Comparable<_ScoredHCT> {
   Hct hct;

@@ -12,11 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:m3_color_utilities/hct/cam16.dart';
-import 'package:m3_color_utilities/hct/hct.dart';
-import 'package:m3_color_utilities/hct/viewing_conditions.dart';
-import 'package:m3_color_utilities/utils/color_utils.dart';
-import 'package:m3_color_utilities/utils/string_utils.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
 import 'package:test/test.dart';
 
 const black = 0xff000000;

@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import 'package:m3_color_utilities/quantize/quantizer_wu.dart';
-import 'package:m3_color_utilities/score/score.dart';
+import 'package:m3_color_utilities/m3_color_utilities.dart';
 import 'package:test/test.dart';
 
 void main() {
