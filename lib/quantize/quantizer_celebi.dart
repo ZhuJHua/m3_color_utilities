@@ -24,6 +24,7 @@ class QuantizerCelebi implements Quantizer {
     int maxColors, {
     bool returnInputPixelToClusterPixel = false,
   }) {
+    if (pixels.isEmpty || maxColors <= 0) return const QuantizerResult({});
     final wu = QuantizerWu();
     final wuResult = wu.quantize(pixels, maxColors);
     final wsmeansResult = QuantizerWsmeans.quantize(

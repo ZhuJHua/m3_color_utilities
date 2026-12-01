@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import 'package:m3_color_utilities/quantize/quantizer_wu.dart';
 import 'package:m3_color_utilities/score/score.dart';
 import 'package:test/test.dart';
 
@@ -29,6 +30,28 @@ void main() {
       {0xff000000: 20}
     ]) {
       expect(Score.score(palette, fallbackColorArgb: 0xff123456), [0xff123456]);
+    }
+  });
+
+  test('returns the configured fallback when total population is nonpositive',
+      () {
+    const fallback = 0xff123456;
+    for (final redPopulation in [0, -1]) {
+      expect(
+          Score.score({0xffff0000: redPopulation, 0xff00ff00: 0},
+              fallbackColorArgb: fallback, filter: false),
+          [fallback]);
+    }
+  });
+
+  test('ranks Wu colors using the actual box populations', () {
+    const red = 0xffff0000;
+    const blue = 0xff0000ff;
+    for (final (common, rare) in [(blue, red), (red, blue)]) {
+      final pixels = [rare, ...List.filled(99, common)];
+      final result = QuantizerWu().quantize(pixels, 2);
+      expect(result.colorToCount, {common: 99, rare: 1});
+      expect(Score.score(result.colorToCount, desired: 1), [common]);
     }
   });
 

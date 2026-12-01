@@ -59,12 +59,12 @@ class QuantizerWsmeans {
     int maxIterations = 10,
     bool returnInputPixelToClusterPixel = false,
   }) {
+    if (inputPixels.isEmpty || maxColors <= 0) return const QuantizerResult({});
     // The common case, k-means in L*a*b* from starting clusters, runs on flat
     // typed arrays. It gives exactly the same result as the general code
     // below.
     if (identical(pointProvider, const PointProviderLab()) &&
-        startingClusters.isNotEmpty &&
-        maxColors > 0) {
+        startingClusters.isNotEmpty) {
       final pixelCounts = PixelCounts.tryCount(inputPixels);
       if (pixelCounts != null) {
         return _quantizeLab(
@@ -266,24 +266,18 @@ class QuantizerWsmeans {
       }
     }
 
-    final clusterArgbs = <int>[];
-    final clusterPopulations = <int>[];
+    final colorToCount = <int, int>{};
     for (var i = 0; i < clusterCount; i++) {
       final count = pixelCountSums[i];
       if (count == 0) {
         continue;
       }
 
-      final possibleNewCluster = pointProvider.toInt(clusters[i]);
-      if (clusterArgbs.contains(possibleNewCluster)) {
-        continue;
-      }
-
-      clusterArgbs.add(possibleNewCluster);
-      clusterPopulations.add(count);
+      final argb = pointProvider.toInt(clusters[i]);
+      colorToCount[argb] = (colorToCount[argb] ?? 0) + count;
     }
     debugLog(
-      'kmeans finished and generated ${clusterArgbs.length} clusters; $clusterCount were requested',
+      'kmeans finished and generated ${colorToCount.length} clusters; $clusterCount were requested',
     );
 
     final inputPixelToClusterPixel = <int, int>{};
@@ -302,7 +296,7 @@ class QuantizerWsmeans {
     }
 
     return QuantizerResult(
-      Map.fromIterables(clusterArgbs, clusterPopulations),
+      colorToCount,
       inputPixelToClusterPixel: inputPixelToClusterPixel,
     );
   }
@@ -447,23 +441,18 @@ class QuantizerWsmeans {
       }
     }
 
-    final clusterArgbs = <int>[];
-    final clusterPopulations = <int>[];
+    final colorToCount = <int, int>{};
     for (var i = 0; i < clusterCount; i++) {
       final count = pixelCountSums[i];
       if (count == 0) {
         continue;
       }
-      final possibleNewCluster = ColorUtils.argbFromLab(
+      final argb = ColorUtils.argbFromLab(
         clusters[i * 3],
         clusters[i * 3 + 1],
         clusters[i * 3 + 2],
       );
-      if (clusterArgbs.contains(possibleNewCluster)) {
-        continue;
-      }
-      clusterArgbs.add(possibleNewCluster);
-      clusterPopulations.add(count);
+      colorToCount[argb] = (colorToCount[argb] ?? 0) + count;
     }
 
     final inputPixelToClusterPixel = <int, int>{};
@@ -479,7 +468,7 @@ class QuantizerWsmeans {
     }
 
     return QuantizerResult(
-      Map.fromIterables(clusterArgbs, clusterPopulations),
+      colorToCount,
       inputPixelToClusterPixel: inputPixelToClusterPixel,
     );
   }

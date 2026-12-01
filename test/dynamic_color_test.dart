@@ -14,6 +14,36 @@ void main() {
           contrastLevel: contrast);
   TonalPalette primary(DynamicScheme scheme) => scheme.primaryPalette;
 
+  test('facade and raw 2021 roles use compatible solvers on a 2025 scheme', () {
+    final expressive = SchemeExpressive(
+        sourceColorHct: seed, isDark: true, specVersion: SpecVersion.spec2025);
+    const facade = MaterialDynamicColors(SpecVersion.spec2021);
+    expect(facade.primary.getArgb(expressive), expressive.primary);
+
+    final rawSpec = ColorSpecs.get(SpecVersion.spec2021);
+    final raw = rawSpec.primary;
+    expect(raw.getTone(expressive), rawSpec.getTone(expressive, raw));
+    expect(raw.getArgb(expressive), rawSpec.getHct(expressive, raw).toInt());
+  });
+
+  test('dim roles reject effective 2021 schemes', () {
+    final fidelity = SchemeFidelity(
+        sourceColorHct: seed, isDark: false, specVersion: SpecVersion.spec2025);
+    expect(fidelity.specVersion, SpecVersion.spec2021);
+    const colors = MaterialDynamicColors();
+    for (final current in [scheme(SpecVersion.spec2021), fidelity]) {
+      for (final role in [
+        colors.primaryDim!,
+        colors.secondaryDim!,
+        colors.tertiaryDim!,
+        colors.errorDim!,
+      ]) {
+        expect(() => role.getArgb(current), throwsUnsupportedError);
+        expect(() => role.getTone(current), throwsUnsupportedError);
+      }
+    }
+  });
+
   test('contrast curve interpolates between all four levels and saturates', () {
     const curve = ContrastCurve(1, 3, 7, 11);
     expect([-2.0, -1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 2.0].map(curve.get),
@@ -67,8 +97,11 @@ void main() {
 
   test('fromArgb retains RGB and opacity replaces just the alpha byte', () {
     final current = scheme(SpecVersion.spec2021);
+    for (final argb in [0x004285f4, 0x804285f4, 0xff4285f4]) {
+      expect(DynamicColor.fromArgb('constant', argb).getArgb(current), argb);
+    }
     final constant = DynamicColor.fromArgb('constant', 0xff4285f4);
-    expect(constant.getArgb(current), 0xff4285f4);
+    expect(constant.opacity, isNull);
     for (final entry in <double?, int>{
       null: 255,
       -0.2: 0,
@@ -219,5 +252,29 @@ void main() {
         chromaMultiplier: (_) => 2);
     final expected = TonalPalette.fromHueAndChroma(110, 40).tone(99);
     expect(role.getArgb(scheme(SpecVersion.spec2025)), expected);
+  });
+
+  test('extending a 2021 role at 2026 preserves the 2021 solver on 2025', () {
+    final base2021 = ColorSpecs.get(SpecVersion.spec2021).primary;
+    final extended = base2021.extendSpecVersion(
+      SpecVersion.spec2026,
+      DynamicColor(
+        name: base2021.name,
+        palette: primary,
+        tone: (_) => 35,
+        isBackground: true,
+      ),
+    );
+    final expressive2025 = SchemeExpressive(
+      sourceColorHct: seed,
+      isDark: false,
+      specVersion: SpecVersion.spec2025,
+    );
+    expect(
+      extended.getTone(expressive2025),
+      equals(base2021.getTone(expressive2025)),
+    );
+    final cmf2026 = SchemeCmf(sourceColorHct: seed, isDark: false);
+    expect(extended.getTone(cmf2026), equals(35));
   });
 }

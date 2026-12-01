@@ -62,6 +62,7 @@ class Score {
     int fallbackColorArgb = 0xff4285F4,
     bool filter = true,
   }) {
+    if (colorsToPopulation.isEmpty) return [fallbackColorArgb];
     // Get the HCT color for each Argb value, while finding the per hue count and
     // total count.
     final colorsHct = <Hct>[];
@@ -76,6 +77,7 @@ class Score {
       huePopulation[hue] += population;
       populationSum += population;
     }
+    if (populationSum <= 0) return [fallbackColorArgb];
 
     // Hues with more usage in neighboring 30 degree slice get a larger number.
     final hueExcitedProportions = List<double>.filled(360, 0.0);

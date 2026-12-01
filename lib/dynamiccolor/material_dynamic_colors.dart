@@ -6,7 +6,8 @@ import 'dynamic_scheme.dart';
 final class MaterialDynamicColors {
   final SpecVersion specVersion;
   const MaterialDynamicColors([this.specVersion = SpecVersion.spec2026]);
-  ColorSpec get _spec => ColorSpecs.get(specVersion);
+  ColorSpec get _spec => ColorSpecs.spec2026;
+  ColorSpec? get _dimSpec => specVersion == SpecVersion.spec2021 ? null : _spec;
   DynamicColor highestSurface(DynamicScheme scheme) =>
       ColorSpecs.get(scheme.specVersion).highestSurface(scheme);
   DynamicColor get primaryPaletteKeyColor => _spec.primaryPaletteKeyColor;
@@ -37,23 +38,23 @@ final class MaterialDynamicColors {
   DynamicColor get scrim => _spec.scrim;
   DynamicColor get surfaceTint => _spec.surfaceTint;
   DynamicColor get primary => _spec.primary;
-  DynamicColor? get primaryDim => _spec.primaryDim;
+  DynamicColor? get primaryDim => _dimSpec?.primaryDim;
   DynamicColor get onPrimary => _spec.onPrimary;
   DynamicColor get primaryContainer => _spec.primaryContainer;
   DynamicColor get onPrimaryContainer => _spec.onPrimaryContainer;
   DynamicColor get inversePrimary => _spec.inversePrimary;
   DynamicColor get secondary => _spec.secondary;
-  DynamicColor? get secondaryDim => _spec.secondaryDim;
+  DynamicColor? get secondaryDim => _dimSpec?.secondaryDim;
   DynamicColor get onSecondary => _spec.onSecondary;
   DynamicColor get secondaryContainer => _spec.secondaryContainer;
   DynamicColor get onSecondaryContainer => _spec.onSecondaryContainer;
   DynamicColor get tertiary => _spec.tertiary;
-  DynamicColor? get tertiaryDim => _spec.tertiaryDim;
+  DynamicColor? get tertiaryDim => _dimSpec?.tertiaryDim;
   DynamicColor get onTertiary => _spec.onTertiary;
   DynamicColor get tertiaryContainer => _spec.tertiaryContainer;
   DynamicColor get onTertiaryContainer => _spec.onTertiaryContainer;
   DynamicColor get error => _spec.error;
-  DynamicColor? get errorDim => _spec.errorDim;
+  DynamicColor? get errorDim => _dimSpec?.errorDim;
   DynamicColor get onError => _spec.onError;
   DynamicColor get errorContainer => _spec.errorContainer;
   DynamicColor get onErrorContainer => _spec.onErrorContainer;

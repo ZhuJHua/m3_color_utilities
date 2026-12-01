@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import '../hct/hct.dart';
+import '../palettes/tonal_palette.dart';
+import '../scheme/scheme_cmf.dart';
 import '../utils/math_utils.dart';
 import 'color_spec.dart';
 import 'color_spec_2025.dart';
@@ -9,6 +13,64 @@ import 'tone_delta_pair.dart';
 import 'variant.dart';
 
 class ColorSpec2026 extends ColorSpec2025 {
+  @override
+  TonalPalette getPrimaryPalette(Variant variant, Hct sourceColorHct,
+          bool isDark, Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? TonalPalette.fromHueAndChroma(
+              sourceColorHct.hue, sourceColorHct.chroma)
+          : super.getPrimaryPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  @override
+  TonalPalette getSecondaryPalette(Variant variant, Hct sourceColorHct,
+          bool isDark, Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? TonalPalette.fromHueAndChroma(
+              sourceColorHct.hue, sourceColorHct.chroma * 0.5)
+          : super.getSecondaryPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  @override
+  TonalPalette getTertiaryPalette(Variant variant, Hct sourceColorHct,
+          bool isDark, Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? TonalPalette.fromHueAndChroma(
+              sourceColorHct.hue, sourceColorHct.chroma * 0.75)
+          : super.getTertiaryPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  @override
+  TonalPalette getNeutralPalette(Variant variant, Hct sourceColorHct,
+          bool isDark, Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? TonalPalette.fromHueAndChroma(
+              sourceColorHct.hue, sourceColorHct.chroma * 0.2)
+          : super.getNeutralPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  @override
+  TonalPalette getNeutralVariantPalette(Variant variant, Hct sourceColorHct,
+          bool isDark, Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? getNeutralPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel)
+          : super.getNeutralVariantPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  @override
+  TonalPalette getErrorPalette(Variant variant, Hct sourceColorHct, bool isDark,
+          Platform platform, double contrastLevel) =>
+      variant == Variant.cmf
+          ? cmfErrorPalette(sourceColorHct, sourceColorHct)
+          : super.getErrorPalette(
+              variant, sourceColorHct, isDark, platform, contrastLevel);
+
+  static TonalPalette cmfErrorPalette(Hct primarySeed, Hct tertiarySeed) =>
+      TonalPalette.fromHueAndChroma(
+          SchemeCmf.getErrorHue(primarySeed.hue, tertiarySeed.hue),
+          math.max(primarySeed.chroma, 50.0));
+
   @override
   DynamicColor get surface => _surface;
   late final DynamicColor _surface = super.surface.extendSpecVersion(

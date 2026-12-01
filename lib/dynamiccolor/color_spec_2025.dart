@@ -546,6 +546,8 @@ class ColorSpec2025 extends ColorSpec2021 {
   @override
   DynamicColor get primaryDim => _primaryDim;
   late final DynamicColor _primaryDim = DynamicColor(
+    minSpecVersion: SpecVersion.spec2025,
+    maxSpecVersion: SpecVersion.spec2025,
     name: 'primary_dim',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) {
@@ -706,6 +708,8 @@ class ColorSpec2025 extends ColorSpec2021 {
   @override
   DynamicColor get secondaryDim => _secondaryDim;
   late final DynamicColor _secondaryDim = DynamicColor(
+    minSpecVersion: SpecVersion.spec2025,
+    maxSpecVersion: SpecVersion.spec2025,
     name: 'secondary_dim',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) {
@@ -845,6 +849,8 @@ class ColorSpec2025 extends ColorSpec2021 {
   @override
   DynamicColor get tertiaryDim => _tertiaryDim;
   late final DynamicColor _tertiaryDim = DynamicColor(
+    minSpecVersion: SpecVersion.spec2025,
+    maxSpecVersion: SpecVersion.spec2025,
     name: 'tertiary_dim',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) {
@@ -982,6 +988,8 @@ class ColorSpec2025 extends ColorSpec2021 {
   @override
   DynamicColor get errorDim => _errorDim;
   late final DynamicColor _errorDim = DynamicColor(
+    minSpecVersion: SpecVersion.spec2025,
+    maxSpecVersion: SpecVersion.spec2025,
     name: 'error_dim',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) => tMinC(scheme.errorPalette),

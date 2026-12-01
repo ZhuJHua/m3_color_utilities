@@ -89,6 +89,27 @@ String _describe(QuantizerResult Function() run) {
 }
 
 void main() {
+  test('all quantizers return empty results for empty input or invalid limits',
+      () {
+    for (final quantize in <QuantizerResult Function(List<int>, int)>[
+      QuantizerWu().quantize,
+      QuantizerWsmeans.quantize,
+      QuantizerCelebi().quantize,
+      QuantizerMap().quantize,
+    ]) {
+      for (final pixels in [
+        <int>[],
+        [0xffff0000]
+      ]) {
+        for (final limit in [0, -1, if (pixels.isEmpty) 1]) {
+          final result = quantize(pixels, limit);
+          expect(result.colorToCount, isEmpty);
+          expect(result.inputPixelToClusterPixel, isEmpty);
+        }
+      }
+    }
+  });
+
   test('QuantizerMap counts unsigned ARGB keys including transparent pixels',
       () {
     final result = QuantizerMap().quantize([-1, 0xffffffff, 0x00ffffff], 1);

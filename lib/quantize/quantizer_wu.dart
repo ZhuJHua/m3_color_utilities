@@ -42,11 +42,23 @@ class QuantizerWu implements Quantizer {
 
   @override
   QuantizerResult quantize(List<int> pixels, int colorCount) {
+    if (pixels.isEmpty || colorCount <= 0) {
+      weights = <int>[];
+      momentsR = <int>[];
+      momentsG = <int>[];
+      momentsB = <int>[];
+      moments = <double>[];
+      cubes = <Box>[];
+      return const QuantizerResult({});
+    }
     _constructHistogramFromPixels(pixels);
     computeMoments();
     final createBoxesResult = createBoxes(colorCount);
-    final results = createResult(createBoxesResult.resultCount);
-    return QuantizerResult(Map.fromEntries(results.map((e) => MapEntry(e, 0))));
+    final colorToCount = <int, int>{};
+    for (final box in _boxColors(createBoxesResult.resultCount)) {
+      colorToCount[box.key] = (colorToCount[box.key] ?? 0) + box.value;
+    }
+    return QuantizerResult(colorToCount);
   }
 
   static int getIndex(int r, int g, int b) {
@@ -211,9 +223,12 @@ class QuantizerWu implements Quantizer {
     );
   }
 
-  List<int> createResult(int colorCount) {
-    final List<int> colors = <int>[];
-    for (int i = 0; i < colorCount; ++i) {
+  List<int> createResult(int colorCount) =>
+      _boxColors(colorCount).map((box) => box.key).toList();
+
+  Iterable<MapEntry<int, int>> _boxColors(int colorCount) sync* {
+    final int limit = colorCount < cubes.length ? colorCount : cubes.length;
+    for (int i = 0; i < limit; ++i) {
       final cube = cubes[i];
       final int weight = volume(cube, weights);
       if (weight > 0) {
@@ -222,10 +237,9 @@ class QuantizerWu implements Quantizer {
         final int g = volume(cube, momentsG) ~/ weight;
         final int b = volume(cube, momentsB) ~/ weight;
         final int color = ColorUtils.argbFromRgb(r, g, b);
-        colors.add(color);
+        yield MapEntry(color, weight);
       }
     }
-    return colors;
   }
 
   double variance(Box cube) {

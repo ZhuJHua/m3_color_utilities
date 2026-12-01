@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import '../hct/hct.dart';
 import '../palettes/tonal_palette.dart';
-import '../scheme/scheme_cmf.dart';
 import '../utils/math_utils.dart';
 import 'color_spec.dart';
+import 'color_spec_2026.dart';
 import 'color_specs.dart';
 import 'dynamic_color.dart';
 import 'material_dynamic_colors.dart';
@@ -52,34 +52,19 @@ class DynamicScheme {
     final seed = this.sourceColorHct;
     final second =
         this.sourceColorHctList.length > 1 ? this.sourceColorHctList[1] : seed;
-    final spec = ColorSpecs.get(this.specVersion);
-    if (variant == Variant.cmf) {
-      this.primaryPalette = primaryPalette ??
-          TonalPalette.fromHueAndChroma(seed.hue, seed.chroma);
-      this.secondaryPalette = secondaryPalette ??
-          TonalPalette.fromHueAndChroma(seed.hue, seed.chroma * 0.5);
-      this.tertiaryPalette = tertiaryPalette ??
-          TonalPalette.fromHueAndChroma(
-              second.hue, second == seed ? seed.chroma * 0.75 : second.chroma);
-      this.neutralPalette = neutralPalette ??
-          TonalPalette.fromHueAndChroma(seed.hue, seed.chroma * 0.2);
-      this.neutralVariantPalette = neutralVariantPalette ??
-          TonalPalette.fromHueAndChroma(seed.hue, seed.chroma * 0.2);
-      this.errorPalette = errorPalette ??
-          TonalPalette.fromHueAndChroma(
-              SchemeCmf.getErrorHue(seed.hue, second.hue),
-              math.max(seed.chroma, 50));
-      return;
-    }
+    final spec = variant == Variant.cmf
+        ? ColorSpecs.spec2026
+        : ColorSpecs.get(this.specVersion);
+    final useSecondSeed = second != seed &&
+        (variant == Variant.cmf ||
+            (variant == Variant.content && platform == Platform.watch));
     this.primaryPalette = primaryPalette ??
         spec.getPrimaryPalette(variant, seed, isDark, platform, contrastLevel);
     this.secondaryPalette = secondaryPalette ??
         spec.getSecondaryPalette(
             variant, seed, isDark, platform, contrastLevel);
     this.tertiaryPalette = tertiaryPalette ??
-        (variant == Variant.content &&
-                platform == Platform.watch &&
-                second != seed
+        (useSecondSeed
             ? TonalPalette.fromHueAndChroma(second.hue, second.chroma)
             : spec.getTertiaryPalette(
                 variant, seed, isDark, platform, contrastLevel));
@@ -89,7 +74,10 @@ class DynamicScheme {
         spec.getNeutralVariantPalette(
             variant, seed, isDark, platform, contrastLevel);
     this.errorPalette = errorPalette ??
-        spec.getErrorPalette(variant, seed, isDark, platform, contrastLevel);
+        (variant == Variant.cmf && useSecondSeed
+            ? ColorSpec2026.cmfErrorPalette(seed, second)
+            : spec.getErrorPalette(
+                variant, seed, isDark, platform, contrastLevel));
   }
   DynamicScheme.from(DynamicScheme other, {bool? isDark, double? contrastLevel})
       : this(

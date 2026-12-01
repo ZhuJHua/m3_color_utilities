@@ -1,6 +1,7 @@
 import '../contrast/contrast.dart';
 import '../hct/hct.dart';
 import '../palettes/tonal_palette.dart';
+import '../utils/color_utils.dart';
 import 'color_spec.dart';
 import 'color_specs.dart';
 import 'contrast_curve.dart';
@@ -17,6 +18,8 @@ final class DynamicColor {
   final ContrastCurve? Function(DynamicScheme)? contrastCurve;
   final ToneDeltaPair? Function(DynamicScheme)? toneDeltaPair;
   final double? Function(DynamicScheme)? opacity;
+  final SpecVersion? minSpecVersion, maxSpecVersion;
+  final ColorSpec Function(DynamicScheme)? _evaluatorResolver;
   final _hctCache = Map<DynamicScheme, Hct>.identity();
 
   DynamicColor(
@@ -29,8 +32,33 @@ final class DynamicColor {
       this.secondBackground,
       this.contrastCurve,
       this.toneDeltaPair,
-      this.opacity})
-      : tone = tone ?? getInitialToneFromBackground(background) {
+      this.opacity,
+      this.minSpecVersion,
+      this.maxSpecVersion})
+      : _evaluatorResolver = null,
+        tone = tone ?? getInitialToneFromBackground(background) {
+    _validate();
+  }
+
+  DynamicColor._(
+      {required this.name,
+      required this.palette,
+      required this.tone,
+      required this.isBackground,
+      required this.chromaMultiplier,
+      required this.background,
+      required this.secondBackground,
+      required this.contrastCurve,
+      required this.toneDeltaPair,
+      required this.opacity,
+      required this.minSpecVersion,
+      required this.maxSpecVersion,
+      required ColorSpec Function(DynamicScheme)? evaluatorResolver})
+      : _evaluatorResolver = evaluatorResolver {
+    _validate();
+  }
+
+  void _validate() {
     if (background == null && secondBackground != null) {
       throw ArgumentError('A second background requires a background');
     }
@@ -42,12 +70,16 @@ final class DynamicColor {
   factory DynamicColor.fromArgb(String name, int argb) {
     final hct = Hct.fromInt(argb);
     final palette = TonalPalette.fromHct(hct);
+    final alpha = ColorUtils.alphaFromArgb(argb);
     return DynamicColor(
-        name: name, palette: (_) => palette, tone: (_) => hct.tone);
+        name: name,
+        palette: (_) => palette,
+        tone: (_) => hct.tone,
+        opacity: alpha == 255 ? null : (_) => alpha / 255.0);
   }
 
   DynamicColor renamed(String name, {double Function(DynamicScheme)? tone}) =>
-      DynamicColor(
+      DynamicColor._(
           name: name,
           palette: palette,
           tone: tone ?? this.tone,
@@ -57,7 +89,10 @@ final class DynamicColor {
           secondBackground: secondBackground,
           contrastCurve: contrastCurve,
           toneDeltaPair: toneDeltaPair,
-          opacity: opacity);
+          opacity: opacity,
+          minSpecVersion: minSpecVersion,
+          maxSpecVersion: maxSpecVersion,
+          evaluatorResolver: _evaluatorResolver);
 
   DynamicColor extendSpecVersion(
       SpecVersion specVersion, DynamicColor extendedColor) {
@@ -68,7 +103,7 @@ final class DynamicColor {
     }
     DynamicColor select(DynamicScheme scheme) =>
         scheme.specVersion >= specVersion ? extendedColor : this;
-    return DynamicColor(
+    return DynamicColor._(
         name: name,
         palette: (scheme) => select(scheme).palette(scheme),
         tone: (scheme) => select(scheme).tone(scheme),
@@ -80,7 +115,10 @@ final class DynamicColor {
             select(scheme).secondBackground?.call(scheme),
         contrastCurve: (scheme) => select(scheme).contrastCurve?.call(scheme),
         toneDeltaPair: (scheme) => select(scheme).toneDeltaPair?.call(scheme),
-        opacity: (scheme) => select(scheme).opacity?.call(scheme));
+        opacity: (scheme) => select(scheme).opacity?.call(scheme),
+        minSpecVersion: minSpecVersion,
+        maxSpecVersion: specVersion,
+        evaluatorResolver: (scheme) => select(scheme)._evaluator(scheme));
   }
 
   int getArgb(DynamicScheme scheme) {
@@ -94,13 +132,27 @@ final class DynamicColor {
   Hct getHct(DynamicScheme scheme) {
     final cached = _hctCache[scheme];
     if (cached != null) return cached;
-    final hct = ColorSpecs.get(scheme.specVersion).getHct(scheme, this);
+    final hct = _evaluator(scheme).getHct(scheme, this);
     if (_hctCache.length > 4) _hctCache.clear();
     return _hctCache[scheme] = hct;
   }
 
   double getTone(DynamicScheme scheme) =>
-      ColorSpecs.get(scheme.specVersion).getTone(scheme, this);
+      _evaluator(scheme).getTone(scheme, this);
+
+  ColorSpec _evaluator(DynamicScheme scheme) {
+    final resolver = _evaluatorResolver;
+    if (resolver != null) return resolver(scheme);
+    final version = scheme.specVersion;
+    final minimum = minSpecVersion;
+    if (minimum != null && version < minimum) {
+      throw UnsupportedError('$name requires $minimum or later (got $version)');
+    }
+    final maximum = maxSpecVersion;
+    return ColorSpecs.get(
+        maximum != null && version > maximum ? maximum : version);
+  }
+
   static double Function(DynamicScheme) getInitialToneFromBackground(
           DynamicColor? Function(DynamicScheme)? background) =>
       (scheme) => background?.call(scheme)?.getTone(scheme) ?? 50;

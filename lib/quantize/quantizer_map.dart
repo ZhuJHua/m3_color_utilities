@@ -17,6 +17,7 @@ import 'quantizer.dart';
 class QuantizerMap implements Quantizer {
   @override
   QuantizerResult quantize(List<int> pixels, int maxColors) {
+    if (pixels.isEmpty || maxColors <= 0) return const QuantizerResult({});
     final countByColor = <int, int>{};
     for (final pixel in pixels) {
       final argb = pixel & 0xFFFFFFFF;

@@ -99,4 +99,15 @@ void main() {
     expect(colors[1], red);
     expect(colors[2], green);
   });
+
+  test('clears prior state when reused on empty or nonpositive input', () {
+    final wu = QuantizerWu();
+    expect(wu.quantize(<int>[red], 1).colorToCount, equals({red: 1}));
+    expect(wu.quantize(<int>[], 1).colorToCount, isEmpty);
+    expect(wu.createResult(1), isEmpty);
+
+    expect(wu.quantize(<int>[green], 1).colorToCount, equals({green: 1}));
+    expect(wu.quantize(<int>[green], 0).colorToCount, isEmpty);
+    expect(wu.createResult(1), isEmpty);
+  });
 }

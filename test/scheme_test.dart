@@ -9,6 +9,41 @@ typedef _SchemeFactory = DynamicScheme Function(
     Platform platform});
 
 void main() {
+  test('ColorSpec2026 dispatches all six single-seed CMF palettes', () {
+    final spec = ColorSpecs.get(SpecVersion.spec2026);
+    for (final seed in [Hct.fromInt(0xff6750a4), Hct.fromInt(0xffff0000)]) {
+      for (final platform in Platform.values) {
+        final scheme =
+            SchemeCmf(sourceColorHct: seed, isDark: true, platform: platform);
+        expect(
+            [
+              spec.getPrimaryPalette,
+              spec.getSecondaryPalette,
+              spec.getTertiaryPalette,
+              spec.getNeutralPalette,
+              spec.getNeutralVariantPalette,
+              spec.getErrorPalette,
+            ].map((getPalette) =>
+                getPalette(Variant.cmf, seed, true, platform, 0)),
+            [
+              scheme.primaryPalette,
+              scheme.secondaryPalette,
+              scheme.tertiaryPalette,
+              scheme.neutralPalette,
+              scheme.neutralVariantPalette,
+              scheme.errorPalette,
+            ]);
+        expect(scheme.primaryPalette.chroma, seed.chroma);
+        expect(scheme.secondaryPalette.chroma, seed.chroma * 0.5);
+        expect(scheme.tertiaryPalette.chroma, seed.chroma * 0.75);
+        expect(scheme.neutralPalette.chroma, seed.chroma * 0.2);
+        expect(scheme.neutralVariantPalette, scheme.neutralPalette);
+        expect(scheme.errorPalette.chroma, seed.chroma < 50 ? 50 : seed.chroma);
+        expect(
+            scheme.errorPalette.hue, SchemeCmf.getErrorHue(seed.hue, seed.hue));
+      }
+    }
+  });
   final first = Hct.fromInt(0xff6750a4);
   final second = Hct.fromInt(0xffe83044);
   final factories = <Variant, _SchemeFactory>{

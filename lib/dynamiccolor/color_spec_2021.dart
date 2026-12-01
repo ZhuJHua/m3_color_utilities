@@ -18,6 +18,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get primaryPaletteKeyColor => _primaryPaletteKeyColor;
   late final DynamicColor _primaryPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'primary_palette_key_color',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => scheme.primaryPalette.keyColor.tone,
@@ -26,6 +27,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get secondaryPaletteKeyColor => _secondaryPaletteKeyColor;
   late final DynamicColor _secondaryPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'secondary_palette_key_color',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => scheme.secondaryPalette.keyColor.tone,
@@ -34,6 +36,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get tertiaryPaletteKeyColor => _tertiaryPaletteKeyColor;
   late final DynamicColor _tertiaryPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'tertiary_palette_key_color',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => scheme.tertiaryPalette.keyColor.tone,
@@ -42,6 +45,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get neutralPaletteKeyColor => _neutralPaletteKeyColor;
   late final DynamicColor _neutralPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'neutral_palette_key_color',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.neutralPalette.keyColor.tone,
@@ -51,6 +55,7 @@ class ColorSpec2021 implements ColorSpec {
   DynamicColor get neutralVariantPaletteKeyColor =>
       _neutralVariantPaletteKeyColor;
   late final DynamicColor _neutralVariantPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'neutral_variant_palette_key_color',
     palette: (scheme) => scheme.neutralVariantPalette,
     tone: (scheme) => scheme.neutralVariantPalette.keyColor.tone,
@@ -59,6 +64,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get errorPaletteKeyColor => _errorPaletteKeyColor;
   late final DynamicColor _errorPaletteKeyColor = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'error_palette_key_color',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) => scheme.errorPalette.keyColor.tone,
@@ -67,6 +73,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get background => _background;
   late final DynamicColor _background = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'background',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 6.0 : 98.0,
@@ -76,6 +83,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onBackground => _onBackground;
   late final DynamicColor _onBackground = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_background',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 90.0 : 10.0,
@@ -86,6 +94,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surface => _surface;
   late final DynamicColor _surface = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 6.0 : 98.0,
@@ -95,6 +104,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceDim => _surfaceDim;
   late final DynamicColor _surfaceDim = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_dim',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -106,6 +116,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceBright => _surfaceBright;
   late final DynamicColor _surfaceBright = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_bright',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -117,6 +128,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceContainerLowest => _surfaceContainerLowest;
   late final DynamicColor _surfaceContainerLowest = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_container_lowest',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -128,6 +140,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceContainerLow => _surfaceContainerLow;
   late final DynamicColor _surfaceContainerLow = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_container_low',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -139,6 +152,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceContainer => _surfaceContainer;
   late final DynamicColor _surfaceContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_container',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -150,6 +164,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceContainerHigh => _surfaceContainerHigh;
   late final DynamicColor _surfaceContainerHigh = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_container_high',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -161,6 +176,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceContainerHighest => _surfaceContainerHighest;
   late final DynamicColor _surfaceContainerHighest = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_container_highest',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark
@@ -172,6 +188,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSurface => _onSurface;
   late final DynamicColor _onSurface = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_surface',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 90.0 : 10.0,
@@ -182,6 +199,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceVariant => _surfaceVariant;
   late final DynamicColor _surfaceVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_variant',
     palette: (scheme) => scheme.neutralVariantPalette,
     tone: (scheme) => scheme.isDark ? 30.0 : 90.0,
@@ -191,6 +209,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSurfaceVariant => _onSurfaceVariant;
   late final DynamicColor _onSurfaceVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_surface_variant',
     palette: (scheme) => scheme.neutralVariantPalette,
     tone: (scheme) => scheme.isDark ? 80.0 : 30.0,
@@ -201,6 +220,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get inverseSurface => _inverseSurface;
   late final DynamicColor _inverseSurface = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'inverse_surface',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 90.0 : 20.0,
@@ -210,6 +230,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get inverseOnSurface => _inverseOnSurface;
   late final DynamicColor _inverseOnSurface = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'inverse_on_surface',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => scheme.isDark ? 20.0 : 95.0,
@@ -220,6 +241,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get outline => _outline;
   late final DynamicColor _outline = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'outline',
     palette: (scheme) => scheme.neutralVariantPalette,
     tone: (scheme) => scheme.isDark ? 60.0 : 50.0,
@@ -230,6 +252,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get outlineVariant => _outlineVariant;
   late final DynamicColor _outlineVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'outline_variant',
     palette: (scheme) => scheme.neutralVariantPalette,
     tone: (scheme) => scheme.isDark ? 30.0 : 80.0,
@@ -240,6 +263,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get shadow => _shadow;
   late final DynamicColor _shadow = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'shadow',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => 0.0,
@@ -248,6 +272,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get scrim => _scrim;
   late final DynamicColor _scrim = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'scrim',
     palette: (scheme) => scheme.neutralPalette,
     tone: (scheme) => 0.0,
@@ -256,6 +281,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get surfaceTint => _surfaceTint;
   late final DynamicColor _surfaceTint = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'surface_tint',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => scheme.isDark ? 80.0 : 40.0,
@@ -265,6 +291,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get primary => _primary;
   late final DynamicColor _primary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'primary',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) {
@@ -287,6 +314,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onPrimary => _onPrimary;
   late final DynamicColor _onPrimary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_primary',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) {
@@ -302,6 +330,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get primaryContainer => _primaryContainer;
   late final DynamicColor _primaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'primary_container',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) {
@@ -324,6 +353,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onPrimaryContainer => _onPrimaryContainer;
   late final DynamicColor _onPrimaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_primary_container',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) {
@@ -342,6 +372,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get inversePrimary => _inversePrimary;
   late final DynamicColor _inversePrimary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'inverse_primary',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => scheme.isDark ? 40.0 : 80.0,
@@ -352,6 +383,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get secondary => _secondary;
   late final DynamicColor _secondary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'secondary',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => scheme.isDark ? 80.0 : 40.0,
@@ -369,6 +401,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSecondary => _onSecondary;
   late final DynamicColor _onSecondary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_secondary',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) {
@@ -384,6 +417,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get secondaryContainer => _secondaryContainer;
   late final DynamicColor _secondaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'secondary_container',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) {
@@ -408,6 +442,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSecondaryContainer => _onSecondaryContainer;
   late final DynamicColor _onSecondaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_secondary_container',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) {
@@ -426,6 +461,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get tertiary => _tertiary;
   late final DynamicColor _tertiary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'tertiary',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) {
@@ -448,6 +484,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onTertiary => _onTertiary;
   late final DynamicColor _onTertiary = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_tertiary',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) {
@@ -463,6 +500,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get tertiaryContainer => _tertiaryContainer;
   late final DynamicColor _tertiaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'tertiary_container',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) {
@@ -487,6 +525,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onTertiaryContainer => _onTertiaryContainer;
   late final DynamicColor _onTertiaryContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_tertiary_container',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) {
@@ -505,6 +544,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get error => _error;
   late final DynamicColor _error = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'error',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) => scheme.isDark ? 80.0 : 40.0,
@@ -522,6 +562,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onError => _onError;
   late final DynamicColor _onError = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_error',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) => scheme.isDark ? 20.0 : 100.0,
@@ -532,6 +573,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get errorContainer => _errorContainer;
   late final DynamicColor _errorContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'error_container',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) => scheme.isDark ? 30.0 : 90.0,
@@ -546,6 +588,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onErrorContainer => _onErrorContainer;
   late final DynamicColor _onErrorContainer = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_error_container',
     palette: (scheme) => scheme.errorPalette,
     tone: (scheme) {
@@ -561,6 +604,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get primaryFixed => _primaryFixed;
   late final DynamicColor _primaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'primary_fixed',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 40.0 : 90.0,
@@ -575,6 +619,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get primaryFixedDim => _primaryFixedDim;
   late final DynamicColor _primaryFixedDim = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'primary_fixed_dim',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 30.0 : 80.0,
@@ -589,6 +634,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onPrimaryFixed => _onPrimaryFixed;
   late final DynamicColor _onPrimaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_primary_fixed',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 100.0 : 10.0,
@@ -600,6 +646,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onPrimaryFixedVariant => _onPrimaryFixedVariant;
   late final DynamicColor _onPrimaryFixedVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_primary_fixed_variant',
     palette: (scheme) => scheme.primaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 90.0 : 30.0,
@@ -611,6 +658,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get secondaryFixed => _secondaryFixed;
   late final DynamicColor _secondaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'secondary_fixed',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 80.0 : 90.0,
@@ -625,6 +673,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get secondaryFixedDim => _secondaryFixedDim;
   late final DynamicColor _secondaryFixedDim = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'secondary_fixed_dim',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 70.0 : 80.0,
@@ -639,6 +688,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSecondaryFixed => _onSecondaryFixed;
   late final DynamicColor _onSecondaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_secondary_fixed',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => 10.0,
@@ -650,6 +700,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onSecondaryFixedVariant => _onSecondaryFixedVariant;
   late final DynamicColor _onSecondaryFixedVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_secondary_fixed_variant',
     palette: (scheme) => scheme.secondaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 25.0 : 30.0,
@@ -661,6 +712,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get tertiaryFixed => _tertiaryFixed;
   late final DynamicColor _tertiaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'tertiary_fixed',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 40.0 : 90.0,
@@ -675,6 +727,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get tertiaryFixedDim => _tertiaryFixedDim;
   late final DynamicColor _tertiaryFixedDim = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'tertiary_fixed_dim',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 30.0 : 80.0,
@@ -689,6 +742,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onTertiaryFixed => _onTertiaryFixed;
   late final DynamicColor _onTertiaryFixed = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_tertiary_fixed',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 100.0 : 10.0,
@@ -700,6 +754,7 @@ class ColorSpec2021 implements ColorSpec {
   @override
   DynamicColor get onTertiaryFixedVariant => _onTertiaryFixedVariant;
   late final DynamicColor _onTertiaryFixedVariant = DynamicColor(
+    maxSpecVersion: SpecVersion.spec2021,
     name: 'on_tertiary_fixed_variant',
     palette: (scheme) => scheme.tertiaryPalette,
     tone: (scheme) => _isMonochrome(scheme) ? 90.0 : 30.0,

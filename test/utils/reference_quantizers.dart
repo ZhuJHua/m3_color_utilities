@@ -15,11 +15,8 @@
 // ignore_for_file: omit_local_variable_types
 
 /// Frozen copies of QuantizerWsmeans and QuantizerWu as they were before they
-/// were sped up, for quantizer_equivalence_test.dart. Do not change them: the
-/// test checks that the library still gives exactly their results.
-///
-/// The only change since they were frozen is the alignment with the Java
-/// library (b/586564161), made in the library and here in the same way.
+/// were sped up, for quantizer_equivalence_test.dart. These include the Java
+/// alignment (b/586564161) and the updated population and empty input behavior.
 library;
 
 import 'dart:math' as math show min, sqrt;
@@ -38,6 +35,7 @@ class ReferenceQuantizerCelebi {
     int maxColors, {
     bool returnInputPixelToClusterPixel = false,
   }) {
+    if (pixels.isEmpty || maxColors <= 0) return const QuantizerResult({});
     final wu = ReferenceQuantizerWu();
     final wuResult = wu.quantize(pixels, maxColors);
     return ReferenceQuantizerWsmeans.quantize(
@@ -124,6 +122,7 @@ class ReferenceQuantizerWsmeans {
     int maxIterations = 10,
     bool returnInputPixelToClusterPixel = false,
   }) {
+    if (inputPixels.isEmpty || maxColors <= 0) return const QuantizerResult({});
     // Uses a seeded random number generator to ensure consistent results. It
     // gives the same values as java.util.Random(0x42688) in the Java and
     // Kotlin libraries.
@@ -313,24 +312,18 @@ class ReferenceQuantizerWsmeans {
       }
     }
 
-    final clusterArgbs = <int>[];
-    final clusterPopulations = <int>[];
+    final colorToCount = <int, int>{};
     for (var i = 0; i < clusterCount; i++) {
       final count = pixelCountSums[i];
       if (count == 0) {
         continue;
       }
 
-      final possibleNewCluster = pointProvider.toInt(clusters[i]);
-      if (clusterArgbs.contains(possibleNewCluster)) {
-        continue;
-      }
-
-      clusterArgbs.add(possibleNewCluster);
-      clusterPopulations.add(count);
+      final argb = pointProvider.toInt(clusters[i]);
+      colorToCount[argb] = (colorToCount[argb] ?? 0) + count;
     }
     debugLog(
-      'kmeans finished and generated ${clusterArgbs.length} clusters; $clusterCount were requested',
+      'kmeans finished and generated ${colorToCount.length} clusters; $clusterCount were requested',
     );
 
     final inputPixelToClusterPixel = <int, int>{};
@@ -349,7 +342,7 @@ class ReferenceQuantizerWsmeans {
     }
 
     return QuantizerResult(
-      Map.fromIterables(clusterArgbs, clusterPopulations),
+      colorToCount,
       inputPixelToClusterPixel: inputPixelToClusterPixel,
     );
   }
@@ -374,12 +367,13 @@ class ReferenceQuantizerWu implements Quantizer {
 
   @override
   QuantizerResult quantize(List<int> pixels, int colorCount) {
+    if (pixels.isEmpty || colorCount <= 0) return const QuantizerResult({});
     final result = QuantizerMap().quantize(pixels, colorCount);
     constructHistogram(result.colorToCount);
     computeMoments();
     final createBoxesResult = _createBoxes(colorCount);
     final results = createResult(createBoxesResult.resultCount);
-    return QuantizerResult(Map.fromEntries(results.map((e) => MapEntry(e, 0))));
+    return QuantizerResult(results);
   }
 
   static int getIndex(int r, int g, int b) {
@@ -503,8 +497,8 @@ class ReferenceQuantizerWu implements Quantizer {
     );
   }
 
-  List<int> createResult(int colorCount) {
-    final List<int> colors = <int>[];
+  Map<int, int> createResult(int colorCount) {
+    final colors = <int, int>{};
     for (int i = 0; i < colorCount; ++i) {
       final cube = _cubes[i];
       final int weight = _volume(cube, weights);
@@ -514,7 +508,7 @@ class ReferenceQuantizerWu implements Quantizer {
         final int g = _volume(cube, momentsG) ~/ weight;
         final int b = _volume(cube, momentsB) ~/ weight;
         final int color = ColorUtils.argbFromRgb(r, g, b);
-        colors.add(color);
+        colors[color] = (colors[color] ?? 0) + weight;
       }
     }
     return colors;
